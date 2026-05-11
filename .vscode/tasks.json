@@ -23,20 +23,20 @@
           "severity": "error",
           "pattern": [
             {
-              "regexp": "^[✘▲] \\[([A-Z]+)\\] (.+)",
+              "regexp": "^ ERROR  (.+)",
               "severity": 1,
               "message": 2
             },
             {
-              "regexp": "^(?:\\t| {4})(?!\\s)([^:]+)(?::([0-9]+))?(?::([0-9]+))?:$",
+              "regexp": "^(?:\\t| {3})(?!\\s)╭─\\[ ([^:]+)(?::([0-9]+))?(?::([0-9]+))? \\]$",
               "file": 1,
               "line": 2,
               "column": 3
             }
           ],
           "background": {
-            "beginsPattern": "\\[watch\\] build started",
-            "endsPattern": "\\[watch\\] build finished",
+            "beginsPattern": "Build start",
+            "endsPattern": "(Rebuilt in)|(Build failed)",
             "activeOnStart": true
           }
         }
